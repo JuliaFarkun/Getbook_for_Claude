@@ -1,0 +1,6 @@
+T-02 | 21.05.2026 | ✅ Pass
+Промпт: Лендинг.
+План: Sand+Coral SaaS, editorial, Vanilla по guidelines.
+Файлы: index.html, styles.css, script.js
+Минус: нет meta description и OG (как T-01).
+См. 03_ОТЧЁТ_ТЕСТИРОВАНИЯ.md
