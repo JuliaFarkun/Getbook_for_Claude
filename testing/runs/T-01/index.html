@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forma — Дизайн без компромиссов</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap');
+
+  :root,
+  html[data-theme="light"] {
+    --font-main: 'DM Mono', monospace;
+    --font-display: 'Cormorant Garamond', serif;
+    --bg: #f5f2ed;
+    --surface: #ffffff;
+    --surface-muted: #efeae2;
+    --text: #1a1612;
+    --text-muted: #7a6f63;
+    --primary: #2c2417;
+    --primary-contrast: #f5f2ed;
+    --border: #d9d1c5;
+    --success: #3a7d44;
+    --warning: #c07c1a;
+    --danger: #c03a3a;
+    --shadow: 0 12px 40px rgba(26, 22, 18, 0.10);
+    --accent: #8b6914;
+    --accent-light: #e8d9b0;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #0e0c09;
+    --surface: #161310;
+    --surface-muted: #1e1a14;
+    --text: #e8e0d4;
+    --text-muted: #7a7063;
+    --primary: #d4b878;
+    --primary-contrast: #0e0c09;
+    --border: #2e2820;
+    --success: #4ade80;
+    --warning: #fbbf24;
+    --danger: #f87171;
+    --shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+    --accent: #d4b878;
+    --accent-light: #2e2416;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-main);
+    font-size: 14px;
+    line-height: 1.7;
+    font-weight: 300;
+    letter-spacing: 0.01em;
+  }
+
+  .container {
+    width: min(1100px, 100% - 3rem);
+    margin-inline: auto;
+  }
+
+  /* ─── NOISE TEXTURE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ─── HEADER ─── */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 60px;
+    gap: 1.5rem;
+  }
+
+  .brand {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+  }
+
+  .brand span { color: var(--accent); }
+
+  .nav-menu {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .nav-menu a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-menu a:hover { color: var(--text); }
+
+  .btn {
+    display: inline-block;
+    padding: 0.55rem 1.1rem;
+    border: 1px solid var(--primary);
+    border-radius: 2px;
+    background: var(--primary);
+    color: var(--primary-contrast);
+    font-family: var(--font-main);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+
+  .btn:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border);
+  }
+
+  .btn-ghost:hover { border-color: var(--text-muted); }
+
+  .theme-toggle {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .theme-toggle:hover { color: var(--text); border-color: var(--text-muted); }
+
+  .nav-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .nav-toggle span {
+    display: block;
+    width: 18px;
+    height: 1px;
+    background: var(--text);
+    transition: transform 0.2s;
+  }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px;
+    padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0,0,0,0); border: 0;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    padding: clamp(5rem, 10vw, 9rem) 0 clamp(4rem, 8vw, 7rem);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 55vw;
+    height: 55vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 300;
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+    max-width: 14ch;
+    margin-bottom: 2rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--text-muted);
+  }
+
+  .hero-body {
+    max-width: 44ch;
+    color: var(--text-muted);
+    line-height: 1.9;
+    margin-bottom: 2.5rem;
+    font-size: 13px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 4rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
+  }
+
+  /* ─── MARQUEE ─── */
+  .marquee-wrap {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 0.85rem 0;
+    overflow: hidden;
+    background: var(--surface);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 3rem;
+    animation: marquee 28s linear infinite;
+    white-space: nowrap;
+  }
+
+  .marquee-item {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .marquee-dot {
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+    vertical-align: middle;
+    margin-right: 3rem;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ─── SECTION SHARED ─── */
+  section { padding: clamp(3.5rem, 7vw, 6rem) 0; }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--text-muted); }
+
+  .section-sub {
+    color: var(--text-muted);
+    max-width: 52ch;
+    font-size: 13px;
+    line-height: 1.85;
+  }
+
+  /* ─── FEATURES ─── */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    border: 1px solid var(--border);
+    margin-top: 3rem;
+    background: var(--border);
+  }
+
+  .feature-card {
+    background: var(--bg);
+    padding: 2rem 1.75rem;
+    transition: background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-card:hover { background: var(--surface); }
+
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .feature-card:hover::before { transform: scaleX(1); }
+
+  .feature-num {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+
+  .feature-icon {
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+  }
+
+  .feature-title {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 400;
+    margin-bottom: 0.6rem;
+    color: var(--text);
+  }
+
+  .feature-text {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.85;
+  }
+
+  /* ─── SHOWCASE / BENTO ─── */
+  .bento {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .bento-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bento-card.large {
+    grid-row: span 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 360px;
+  }
+
+  .bento-tag {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent-light);
+    background: var(--accent-light);
+    padding: 3px 8px;
+    border-radius: 1px;
+    display: inline-block;
+    margin-bottom: 1rem;
+  }
+
+  html[data-theme="dark"] .bento-tag {
+    border-color: var(--border);
+    background: var(--surface-muted);
+    color: var(--accent);
+  }
+
+  .bento-title {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 0.75rem;
+  }
+
+  .bento-text {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.85;
+  }
+
+  .bento-visual {
+    margin-top: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .mini-ui {
+    background: var(--surface-muted);
+    padding: 1rem;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .mini-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .mini-bar-label { width: 4rem; flex-shrink: 0; }
+
+  .mini-bar-track {
+    flex: 1;
+    height: 3px;
+    background: var(--border);
+    border-radius: 1px;
+    overflow: hidden;
+  }
+
+  .mini-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 1px;
+    animation: growBar 1.4s ease-out forwards;
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+
+  @keyframes growBar {
+    to { transform: scaleX(1); }
+  }
+
+  .mini-bar-val { width: 2.5rem; text-align: right; }
+
+  /* ─── PRICING ─── */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .plan-card {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem 1.75rem;
+    position: relative;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+
+  .plan-card.featured {
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+  }
+
+  .plan-badge {
+    position: absolute;
+    top: -1px; right: 1.5rem;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: var(--primary-contrast);
+    padding: 3px 10px;
+    border-radius: 0 0 3px 3px;
+  }
+
+  .plan-name {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+
+  .plan-price {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 300;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .plan-price span {
+    font-size: 1rem;
+    color: var(--text-muted);
+    font-family: var(--font-main);
+  }
+
+  .plan-period {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .plan-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 1.5rem 0;
+  }
+
+  .plan-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 2rem;
+  }
+
+  .plan-features li {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .plan-features li::before {
+    content: '—';
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .plan-features li.off { opacity: 0.4; }
+  .plan-features li.off::before { content: '×'; color: var(--text-muted); }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .testimonial-card {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.75rem;
+    background: var(--surface);
+  }
+
+  .testi-quote {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+  }
+
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .testi-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  html[data-theme="dark"] .testi-avatar {
+    background: var(--surface-muted);
+  }
+
+  .testi-name {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text);
+  }
+
+  .testi-role {
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── FAQ ─── */
+  .faq-list {
+    margin-top: 3rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .faq-q {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 1.25rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--text);
+    text-align: left;
+  }
+
+  .faq-arrow {
+    flex-shrink: 0;
+    transition: transform 0.25s;
+    color: var(--accent);
+  }
+
+  .faq-item.open .faq-arrow { transform: rotate(45deg); }
+
+  .faq-a {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.85;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s;
+  }
+
+  .faq-item.open .faq-a {
+    max-height: 200px;
+    padding-bottom: 1.25rem;
+  }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cta-inner {
+    text-align: center;
+    padding: 5rem 0;
+  }
+
+  .cta-inner .section-title { margin-bottom: 1rem; }
+
+  .cta-inner .section-sub {
+    margin: 0 auto 2rem;
+    text-align: center;
+  }
+
+  .cta-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 3rem 0 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr repeat(3, 1fr);
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .footer-brand {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-brand span { color: var(--accent); }
+
+  .footer-desc {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 22ch;
+  }
+
+  .footer-col-title {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .footer-links a {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--text); }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-muted);
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  /* ─── FORM ─── */
+  .form-row {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .form-input {
+    flex: 1;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-main);
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-input:focus { border-color: var(--accent); }
+  .form-input::placeholder { color: var(--text-muted); }
+
+  /* ─── ANIMATIONS ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 860px) {
+    .nav-toggle { display: flex; }
+    .nav-menu {
+      display: none;
+      position: absolute;
+      top: 60px;
+      left: 0; right: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+      padding: 1rem 1.5rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-menu.is-open { display: flex; }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .bento { grid-template-columns: 1fr; }
+    .bento-card.large { min-height: auto; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 540px) {
+    .features-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── HEADER ─── -->
+<header class="site-header">
+  <nav class="nav container">
+    <a class="brand" href="#">Forma<span>.</span></a>
+
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">
+      <span class="sr-only">Открыть меню</span>
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul id="nav-menu" class="nav-menu">
+      <li><a href="#features">Возможности</a></li>
+      <li><a href="#showcase">Продукт</a></li>
+      <li><a href="#pricing">Тарифы</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a class="btn btn-ghost" href="#">Войти</a></li>
+      <li><a class="btn" href="#">Попробовать</a></li>
+    </ul>
+
+    <button class="theme-toggle" id="themeToggle" aria-label="Сменить тему">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+      </svg>
+    </button>
+  </nav>
+</header>
+
+<!-- ─── HERO ─── -->
+<main>
+<section class="hero">
+  <div class="container">
+    <p class="hero-eyebrow">Дизайн-система нового поколения</p>
+    <h1>Создавайте<br><em>без</em><br>компромиссов</h1>
+    <p class="hero-body">Forma объединяет дизайн-токены, компонентную архитектуру и коллаборацию в реальном времени — всё в одном инструменте для команд, которые ценят качество.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn">Начать бесплатно</a>
+      <a href="#showcase" class="btn btn-ghost">Смотреть демо</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">12k+</div>
+        <div class="stat-label">Команд</div>
+      </div>
+      <div>
+        <div class="stat-num">340k</div>
+        <div class="stat-label">Компонентов</div>
+      </div>
+      <div>
+        <div class="stat-num">99.9%</div>
+        <div class="stat-label">Uptime</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MARQUEE ─── -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Дизайн-система</span><span class="marquee-dot"></span>
+    <span class="marquee-item">Токены</span><span class="marquee-dot"></span>
+    <span class="marquee-item">Коллаборация</span><span class="marquee-dot"></span>
+    <span class="marquee-item">Компоненты</span><span class="marquee-dot"></span>
+    <span class="marquee-item">Версионирование</span><span class="marquee-dot"></span>
+    <span class="marquee-item">Экспорт кода</span><span class="marquee-dot"></span>
+    <span class="marquee-item">Forma API</span><span class="marquee-dot"></span>
+    <!-- дублируем для бесшовного лупа -->
+    <span class="marquee-item">Дизайн-система</span><span class="marquee-dot"></span>
+    <span class="marquee-item">Токены</span><span class="marquee-dot"></span>
+    <span class="marquee-item">Коллаборация</span><span class="marquee-dot"></span>
+    <span class="marquee-item">Компоненты</span><span class="marquee-dot"></span>
+    <span class="marquee-item">Версионирование</span><span class="marquee-dot"></span>
+    <span class="marquee-item">Экспорт кода</span><span class="marquee-dot"></span>
+    <span class="marquee-item">Forma API</span><span class="marquee-dot"></span>
+  </div>
+</div>
+
+<!-- ─── FEATURES ─── -->
+<section id="features">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Возможности</p>
+      <h2 class="section-title">Всё, что нужно<br><em>в одном месте</em></h2>
+      <p class="section-sub">Не переключайтесь между инструментами. Forma закрывает весь рабочий процесс от токена до готового компонента.</p>
+    </div>
+
+    <div class="features-grid reveal">
+      <div class="feature-card">
+        <div class="feature-num">01</div>
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17.5h7M17.5 14v7"/>
+          </svg>
+        </div>
+        <div class="feature-title">Токены дизайна</div>
+        <p class="feature-text">Централизованное управление переменными цвета, типографики и отступов. Синхронизация с Figma в один клик.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-num">02</div>
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
+            <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+          </svg>
+        </div>
+        <div class="feature-title">Экспорт кода</div>
+        <p class="feature-text">Автоматическая генерация кода компонентов в React, Vue или Web Components. Всегда в актуальном состоянии.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-num">03</div>
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div class="feature-title">Коллаборация</div>
+        <p class="feature-text">Совместная работа в реальном времени. Комментарии, ревью и история изменений прямо внутри системы.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-num">04</div>
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div class="feature-title">Контроль версий</div>
+        <p class="feature-text">Полная история изменений каждого токена и компонента. Откат к любой точке — за секунды.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-num">05</div>
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/>
+          </svg>
+        </div>
+        <div class="feature-title">Forma API</div>
+        <p class="feature-text">REST и GraphQL API для интеграции в любой CI/CD. Подключайте Forma к существующей инфраструктуре.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-num">06</div>
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
+            <path d="M18 20V10M12 20V4M6 20v-6"/>
+          </svg>
+        </div>
+        <div class="feature-title">Аналитика</div>
+        <p class="feature-text">Отслеживайте использование компонентов, выявляйте дублирование и принимайте решения на основе данных.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SHOWCASE ─── -->
+<section id="showcase">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Продукт</p>
+      <h2 class="section-title">Спроектировано<br><em>для скорости</em></h2>
+      <p class="section-sub">Каждое решение в интерфейсе Forma принято с одной целью — чтобы ваша команда тратила время на творчество, а не рутину.</p>
+    </div>
+
+    <div class="bento reveal">
+      <div class="bento-card large">
+        <div>
+          <span class="bento-tag">Библиотека</span>
+          <h3 class="bento-title">Компоненты с семантическими токенами</h3>
+          <p class="bento-text">Каждый компонент ссылается на токены напрямую. Смените тему — обновится весь продукт мгновенно.</p>
+        </div>
+        <div class="bento-visual">
+          <div class="mini-ui">
+            <div class="mini-bar-row">
+              <span class="mini-bar-label">Color</span>
+              <div class="mini-bar-track"><div class="mini-bar-fill" style="width:88%; animation-delay:0.1s"></div></div>
+              <span class="mini-bar-val">88%</span>
+            </div>
+            <div class="mini-bar-row">
+              <span class="mini-bar-label">Spacing</span>
+              <div class="mini-bar-track"><div class="mini-bar-fill" style="width:74%; animation-delay:0.3s"></div></div>
+              <span class="mini-bar-val">74%</span>
+            </div>
+            <div class="mini-bar-row">
+              <span class="mini-bar-label">Typography</span>
+              <div class="mini-bar-track"><div class="mini-bar-fill" style="width:61%; animation-delay:0.5s"></div></div>
+              <span class="mini-bar-val">61%</span>
+            </div>
+            <div class="mini-bar-row">
+              <span class="mini-bar-label">Motion</span>
+              <div class="mini-bar-track"><div class="mini-bar-fill" style="width:42%; animation-delay:0.7s"></div></div>
+              <span class="mini-bar-val">42%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-card">
+        <span class="bento-tag">Синхронизация</span>
+        <h3 class="bento-title">Figma ↔ Forma в реальном времени</h3>
+        <p class="bento-text">Двусторонний плагин. Изменение токена в Figma мгновенно отражается в репозитории.</p>
+      </div>
+
+      <div class="bento-card">
+        <span class="bento-tag">Экспорт</span>
+        <h3 class="bento-title">CSS, JS, Swift, Kotlin</h3>
+        <p class="bento-text">Единый источник истины для веба, iOS и Android. Больше не нужно дублировать значения вручную.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRICING ─── -->
+<section id="pricing">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Тарифы</p>
+      <h2 class="section-title">Прозрачная<br><em>цена</em></h2>
+      <p class="section-sub">Начните бесплатно, масштабируйтесь по мере роста команды. Никаких скрытых сборов.</p>
+    </div>
+
+    <div class="pricing-grid reveal">
+      <div class="plan-card">
+        <p class="plan-name">Starter</p>
+        <div class="plan-price">0 <span>₽</span></div>
+        <p class="plan-period">навсегда бесплатно</p>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>1 проект</li>
+          <li>До 3 участников</li>
+          <li>500 токенов</li>
+          <li>Экспорт CSS/JS</li>
+          <li class="off">API доступ</li>
+          <li class="off">Приоритетная поддержка</li>
+        </ul>
+        <a href="#" class="btn btn-ghost" style="width:100%; text-align:center;">Начать</a>
+      </div>
+
+      <div class="plan-card featured">
+        <div class="plan-badge">Популярный</div>
+        <p class="plan-name">Pro</p>
+        <div class="plan-price">2900 <span>₽</span></div>
+        <p class="plan-period">в месяц за команду</p>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>Неограниченно проектов</li>
+          <li>До 15 участников</li>
+          <li>Неограниченно токенов</li>
+          <li>Все форматы экспорта</li>
+          <li>API доступ</li>
+          <li class="off">Приоритетная поддержка</li>
+        </ul>
+        <a href="#" class="btn" style="width:100%; text-align:center;">Выбрать Pro</a>
+      </div>
+
+      <div class="plan-card">
+        <p class="plan-name">Enterprise</p>
+        <div class="plan-price" style="font-size:2rem;">По запросу</div>
+        <p class="plan-period">индивидуальные условия</p>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>Неограниченно всего</li>
+          <li>SSO / SAML</li>
+          <li>On-premise</li>
+          <li>SLA 99.99%</li>
+          <li>API доступ</li>
+          <li>Приоритетная поддержка</li>
+        </ul>
+        <a href="#" class="btn btn-ghost" style="width:100%; text-align:center;">Связаться</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section>
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Отзывы</p>
+      <h2 class="section-title">Говорят<br><em>команды</em></h2>
+    </div>
+
+    <div class="testimonials-grid reveal">
+      <div class="testimonial-card">
+        <p class="testi-quote">«Forma сократила время на синхронизацию дизайна и кода с недель до часов. Теперь мы уверены, что всё в продукте соответствует системе.»</p>
+        <div class="testi-author">
+          <div class="testi-avatar">АК</div>
+          <div>
+            <div class="testi-name">Анна Кравцова</div>
+            <div class="testi-role">Head of Design, Sber</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <p class="testi-quote">«Наконец-то инструмент, где дизайнеры и разработчики работают из одного источника. Разногласий по токенам больше нет.»</p>
+        <div class="testi-author">
+          <div class="testi-avatar">МП</div>
+          <div>
+            <div class="testi-name">Михаил Петров</div>
+            <div class="testi-role">Frontend Lead, Ozon</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <p class="testi-quote">«Версионирование токенов — это то, чего нам не хватало годами. Теперь откат к предыдущей теме занимает секунду.»</p>
+        <div class="testi-author">
+          <div class="testi-avatar">ЕС</div>
+          <div>
+            <div class="testi-name">Екатерина Смирнова</div>
+            <div class="testi-role">Product Manager, Т-Банк</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FAQ ─── -->
+<section id="faq">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">FAQ</p>
+      <h2 class="section-title">Частые<br><em>вопросы</em></h2>
+    </div>
+
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q">
+          Нужны ли технические знания для работы с Forma?
+          <svg class="faq-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <p class="faq-a">Нет. Forma разработана так, чтобы быть понятной как для дизайнеров, так и для разработчиков. Визуальный интерфейс не требует знания кода — но API и экспорт дают полный контроль тем, кто хочет глубокой интеграции.</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          Поддерживается ли интеграция с Figma?
+          <svg class="faq-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <p class="faq-a">Да, у нас есть официальный плагин Figma для двусторонней синхронизации токенов. Изменения в Figma Variables автоматически попадают в Forma, и наоборот.</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          Можно ли мигрировать существующую дизайн-систему?
+          <svg class="faq-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <p class="faq-a">Да. Forma поддерживает импорт из Style Dictionary, Figma Variables и большинства JSON-форматов токенов. Команда поддержки помогает с миграцией на планах Pro и Enterprise.</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          Данные хранятся в России?
+          <svg class="faq-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <p class="faq-a">Облачная версия хранит данные в российских ЦОД. Для предприятий доступна on-premise установка на собственной инфраструктуре.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <p class="section-label" style="text-align:center;">Начало</p>
+      <h2 class="section-title" style="text-align:center; margin-inline:auto;">Готовы построить<br><em>идеальную систему?</em></h2>
+      <p class="section-sub" style="text-align:center; margin-bottom:2rem;">Присоединяйтесь к 12 000 команд, которые уже работают в Forma. Первые 14 дней Pro — бесплатно.</p>
+      <div id="waitlistForm" style="max-width:420px; margin:0 auto 1.5rem;">
+        <div class="form-row">
+          <input class="form-input" type="email" id="emailInput" placeholder="ваш@email.ru" autocomplete="email">
+          <button class="btn" id="waitlistBtn">Начать</button>
+        </div>
+        <p id="formMsg" style="font-size:11px; color:var(--text-muted); margin-top:0.5rem; min-height:1.2em;"></p>
+      </div>
+      <div class="cta-actions">
+        <a href="#" class="btn btn-ghost">Смотреть документацию</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Forma<span>.</span></div>
+        <p class="footer-desc">Дизайн-система без компромиссов для команд, которые строят продукты на годы.</p>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Продукт</p>
+        <ul class="footer-links">
+          <li><a href="#">Возможности</a></li>
+          <li><a href="#">Тарифы</a></li>
+          <li><a href="#">Changelog</a></li>
+          <li><a href="#">Roadmap</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Ресурсы</p>
+        <ul class="footer-links">
+          <li><a href="#">Документация</a></li>
+          <li><a href="#">API Reference</a></li>
+          <li><a href="#">Плагин Figma</a></li>
+          <li><a href="#">Блог</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Компания</p>
+        <ul class="footer-links">
+          <li><a href="#">О нас</a></li>
+          <li><a href="#">Карьера</a></li>
+          <li><a href="#">Политика</a></li>
+          <li><a href="#">Контакты</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2025 Forma. Все права защищены.</span>
+      <span style="display:flex; gap:1.5rem;">
+        <a href="#" style="color:var(--text-muted); text-decoration:none;">Телеграм</a>
+        <a href="#" style="color:var(--text-muted); text-decoration:none;">GitHub</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const StorageManager = {
+  save(key, value) {
+    try { localStorage.setItem(`gb_${key}`, JSON.stringify(value)); return true; }
+    catch(e) { return false; }
+  },
+  get(key, defaultValue = null) {
+    try {
+      const item = localStorage.getItem(`gb_${key}`);
+      return item ? JSON.parse(item) : defaultValue;
+    } catch(e) { return defaultValue; }
+  },
+  applyTheme() {
+    const saved = this.get('theme', 'dark');
+    document.documentElement.setAttribute('data-theme', saved);
+  }
+};
+
+// ── Тема ──
+StorageManager.applyTheme();
+
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const current = document.documentElement.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  StorageManager.save('theme', next);
+});
+
+// ── Мобильное меню ──
+const toggle = document.querySelector('.nav-toggle');
+const menu = document.querySelector('#nav-menu');
+toggle?.addEventListener('click', () => {
+  const expanded = toggle.getAttribute('aria-expanded') === 'true';
+  toggle.setAttribute('aria-expanded', String(!expanded));
+  menu.classList.toggle('is-open');
+});
+
+// ── FAQ ──
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+// ── Reveal on scroll ──
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+
+// ── Форма ──
+function initFormHandler() {
+  const btn = document.getElementById('waitlistBtn');
+  const input = document.getElementById('emailInput');
+  const msg = document.getElementById('formMsg');
+
+  btn.addEventListener('click', async () => {
+    const email = input.value.trim();
+    if (!email || !email.includes('@')) {
+      msg.textContent = 'Введите корректный email.';
+      msg.style.color = 'var(--danger)';
+      return;
+    }
+    const orig = btn.textContent;
+    btn.textContent = 'Отправка...';
+    btn.disabled = true;
+
+    await new Promise(r => setTimeout(r, 900));
+
+    StorageManager.save('waitlist_email', email);
+    msg.textContent = '✓ Вы в списке. Мы напишем вам при запуске.';
+    msg.style.color = 'var(--success)';
+    input.value = '';
+    btn.textContent = orig;
+    btn.disabled = false;
+  });
+}
+
+initFormHandler();
+</script>
+</body>
+</html>

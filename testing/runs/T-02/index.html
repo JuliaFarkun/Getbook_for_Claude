@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="sand-coral-dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forma — Инструмент нового поколения</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="#">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round" class="brand-icon" aria-hidden="true">
+          <title>Forma logo</title>
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+        Forma
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">
+        <span class="sr-only">Открыть меню</span>
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul id="nav-menu" class="nav-menu">
+        <li><a href="#features">Возможности</a></li>
+        <li><a href="#pricing">Тарифы</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li>
+          <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" class="icon" aria-hidden="true">
+              <title>Тема</title>
+              <circle cx="12" cy="12" r="5"/>
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+            </svg>
+          </button>
+        </li>
+        <li><a class="btn" href="#contact">Начать бесплатно</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text-col">
+        <p class="eyebrow reveal">Новый стандарт работы</p>
+        <h1 class="reveal delay-1">Инструмент,<br/><em>который думает</em><br/>вместе с вами</h1>
+        <p class="hero-sub reveal delay-2">
+          Forma объединяет аналитику, автоматизацию и командную работу в одном пространстве — без лишних вкладок и переключений контекста.
+        </p>
+        <div class="hero-actions reveal delay-3">
+          <a class="btn btn-lg" href="#contact">Попробовать бесплатно</a>
+          <a class="btn btn-ghost btn-lg" href="#features">Смотреть демо</a>
+        </div>
+        <p class="hero-note reveal delay-4">Без кредитной карты · 14 дней пробного периода</p>
+      </div>
+      <div class="hero-visual reveal delay-2">
+        <div class="dashboard-mock">
+          <div class="mock-topbar">
+            <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
+            <span class="mock-title">Forma Workspace</span>
+          </div>
+          <div class="mock-body">
+            <div class="mock-sidebar">
+              <div class="mock-menu-item active"></div>
+              <div class="mock-menu-item"></div>
+              <div class="mock-menu-item"></div>
+              <div class="mock-menu-item"></div>
+            </div>
+            <div class="mock-content">
+              <div class="mock-stat-row">
+                <div class="mock-stat">
+                  <div class="mock-stat-val">+48%</div>
+                  <div class="mock-stat-label">Эффективность</div>
+                </div>
+                <div class="mock-stat">
+                  <div class="mock-stat-val">2.4k</div>
+                  <div class="mock-stat-label">Задачи</div>
+                </div>
+                <div class="mock-stat">
+                  <div class="mock-stat-val">99.9%</div>
+                  <div class="mock-stat-label">Uptime</div>
+                </div>
+              </div>
+              <div class="mock-chart">
+                <div class="mock-bar" style="height:40%"></div>
+                <div class="mock-bar" style="height:65%"></div>
+                <div class="mock-bar" style="height:55%"></div>
+                <div class="mock-bar" style="height:80%"></div>
+                <div class="mock-bar" style="height:70%"></div>
+                <div class="mock-bar" style="height:90%"></div>
+                <div class="mock-bar active" style="height:75%"></div>
+              </div>
+              <div class="mock-lines">
+                <div class="mock-line" style="width:80%"></div>
+                <div class="mock-line" style="width:60%"></div>
+                <div class="mock-line" style="width:70%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-badge">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" class="icon" aria-hidden="true">
+            <title>Уведомление</title>
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+          <span>Задача выполнена автоматически</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-gradient" aria-hidden="true"></div>
+  </section>
+
+  <!-- LOGOS -->
+  <section class="logos-strip">
+    <div class="container">
+      <p class="logos-label">Используют команды из</p>
+      <div class="logos-row">
+        <span class="logo-pill">Авиакомпаний</span>
+        <span class="logo-pill">Банков</span>
+        <span class="logo-pill">EdTech стартапов</span>
+        <span class="logo-pill">Ритейла</span>
+        <span class="logo-pill">Медиа</span>
+        <span class="logo-pill">Логистики</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="features">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Возможности</p>
+        <h2>Всё что нужно — <em>в одном месте</em></h2>
+        <p class="section-sub">Забудьте о пяти разных SaaS. Forma закрывает весь цикл работы с данными и командой.</p>
+      </div>
+
+      <div class="feature-grid">
+
+        <article class="feature-card feature-card--wide">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <title>Аналитика</title>
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+              <path d="M8 21h8M12 17v4"/>
+              <path d="M7 10l3 3 3-3 3 3"/>
+            </svg>
+          </div>
+          <h3>Умная аналитика в реальном времени</h3>
+          <p>Дашборды, которые обновляются автоматически. Никаких ручных выгрузок — все данные синхронизируются мгновенно.</p>
+          <div class="feature-tag">Real-time</div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <title>Автоматизация</title>
+              <path d="M12 2a10 10 0 1 0 10 10"/>
+              <path d="M12 6v6l4 2"/>
+              <path d="M22 2L16 8M22 8V2h-6"/>
+            </svg>
+          </div>
+          <h3>Автоматизация без кода</h3>
+          <p>Настройте триггеры и сценарии визуально — без единой строки кода.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <title>Командная работа</title>
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3>Совместная работа</h3>
+          <p>Комментарии, задачи, роли — всё в одном пространстве для всей команды.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <title>Безопасность</title>
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3>Корпоративная безопасность</h3>
+          <p>SOC 2, шифрование E2E, SSO и гибкое управление правами доступа.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <title>Интеграции</title>
+              <circle cx="18" cy="5" r="3"/>
+              <circle cx="6" cy="12" r="3"/>
+              <circle cx="18" cy="19" r="3"/>
+              <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/>
+            </svg>
+          </div>
+          <h3>200+ интеграций</h3>
+          <p>Slack, Notion, Jira, Google Workspace и другие — подключаются в один клик.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <title>Мобильное приложение</title>
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+              <path d="M12 18h.01"/>
+            </svg>
+          </div>
+          <h3>Мобильное приложение</h3>
+          <p>Полный доступ к рабочему пространству с телефона. iOS и Android.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-strip">
+    <div class="container stats-grid">
+      <div class="stat-item">
+        <span class="stat-num">12 000+</span>
+        <span class="stat-desc">Команд по всему миру</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">4.9 / 5</span>
+        <span class="stat-desc">Средний рейтинг</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">99.9%</span>
+        <span class="stat-desc">Гарантированный Uptime</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">48%</span>
+        <span class="stat-desc">Рост продуктивности</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="pricing">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Тарифы</p>
+        <h2>Прозрачное ценообразование</h2>
+        <p class="section-sub">Платите только за то, что используете. Без скрытых комиссий.</p>
+      </div>
+
+      <div class="pricing-grid">
+
+        <article class="pricing-card">
+          <div class="plan-badge">Старт</div>
+          <div class="plan-price"><span class="plan-amount">Бесплатно</span></div>
+          <p class="plan-desc">Для небольших команд, которые только начинают.</p>
+          <ul class="plan-features">
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" class="icon check-icon" aria-hidden="true">
+                <title>Включено</title>
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              До 5 пользователей
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" class="icon check-icon" aria-hidden="true">
+                <title>Включено</title>
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              3 проекта
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" class="icon check-icon" aria-hidden="true">
+                <title>Включено</title>
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              Базовая аналитика
+            </li>
+          </ul>
+          <a class="btn btn-ghost plan-btn" href="#contact">Начать</a>
+        </article>
+
+        <article class="pricing-card pricing-card--featured">
+          <div class="plan-badge">Профи</div>
+          <div class="popular-tag">Популярный</div>
+          <div class="plan-price">
+            <span class="plan-amount">₽2 490</span>
+            <span class="plan-period">/ мес за пользователя</span>
+          </div>
+          <p class="plan-desc">Для растущих команд с серьёзными задачами.</p>
+          <ul class="plan-features">
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" class="icon check-icon" aria-hidden="true">
+                <title>Включено</title>
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              Неограниченные пользователи
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" class="icon check-icon" aria-hidden="true">
+                <title>Включено</title>
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              Неограниченные проекты
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" class="icon check-icon" aria-hidden="true">
+                <title>Включено</title>
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              Продвинутая аналитика
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" class="icon check-icon" aria-hidden="true">
+                <title>Включено</title>
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              Автоматизация сценариев
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" class="icon check-icon" aria-hidden="true">
+                <title>Включено</title>
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              Приоритетная поддержка
+            </li>
+          </ul>
+          <a class="btn plan-btn" href="#contact">Начать бесплатно</a>
+        </article>
+
+        <article class="pricing-card">
+          <div class="plan-badge">Корпоратив</div>
+          <div class="plan-price"><span class="plan-amount">Индивидуально</span></div>
+          <p class="plan-desc">Для крупных организаций с особыми требованиями.</p>
+          <ul class="plan-features">
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" class="icon check-icon" aria-hidden="true">
+                <title>Включено</title>
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              Всё из Профи
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" class="icon check-icon" aria-hidden="true">
+                <title>Включено</title>
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              SLA и выделенный менеджер
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" class="icon check-icon" aria-hidden="true">
+                <title>Включено</title>
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              On-premise развёртывание
+            </li>
+          </ul>
+          <a class="btn btn-ghost plan-btn" href="#contact">Связаться</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="faq">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">FAQ</p>
+        <h2>Частые вопросы</h2>
+      </div>
+      <div class="faq-list">
+
+        <details class="faq-item">
+          <summary class="faq-q">
+            Нужно ли устанавливать что-то дополнительно?
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" class="faq-chevron" aria-hidden="true">
+              <title>Раскрыть</title>
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </summary>
+          <p class="faq-a">Нет. Forma полностью работает в браузере. Достаточно зарегистрироваться и начать.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-q">
+            Как происходит биллинг?
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" class="faq-chevron" aria-hidden="true">
+              <title>Раскрыть</title>
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </summary>
+          <p class="faq-a">Списания происходят ежемесячно или ежегодно — на ваш выбор. Можно отменить подписку в любой момент без штрафов.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-q">
+            Могу ли я перейти на другой тариф?
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" class="faq-chevron" aria-hidden="true">
+              <title>Раскрыть</title>
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </summary>
+          <p class="faq-a">Да, смена тарифа доступна в любое время прямо из настроек аккаунта.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-q">
+            Есть ли API доступ?
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" class="faq-chevron" aria-hidden="true">
+              <title>Раскрыть</title>
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </summary>
+          <p class="faq-a">Да, REST API и Webhooks доступны на тарифах Профи и Корпоратив. Документация открыта публично.</p>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / CONTACT -->
+  <section id="contact" class="cta-section">
+    <div class="container">
+      <div class="cta-card">
+        <div class="cta-text">
+          <p class="eyebrow">Начать</p>
+          <h2>Готовы попробовать Forma?</h2>
+          <p>Оставьте email — мы пришлём доступ в течение минуты.</p>
+        </div>
+        <form id="contactForm" class="cta-form" novalidate>
+          <div class="form-row">
+            <input type="text" name="name" id="contactName" placeholder="Ваше имя" required autocomplete="name" />
+            <input type="email" name="email" id="contactEmail" placeholder="Email" required autocomplete="email" />
+          </div>
+          <textarea name="message" id="contactMsg" placeholder="Расскажите о вашей команде (необязательно)" rows="3"></textarea>
+          <button type="submit" class="btn btn-lg">Отправить заявку</button>
+        </form>
+        <div id="formSuccess" class="form-success" hidden>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" class="icon success-icon" aria-hidden="true">
+            <title>Успешно</title>
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+          <strong>Заявка принята!</strong> Мы свяжемся с вами в ближайшее время.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#">Forma</a>
+        <p>Инструмент нового поколения для команд, которые ценят время.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <strong>Продукт</strong>
+          <a href="#features">Возможности</a>
+          <a href="#pricing">Тарифы</a>
+          <a href="#">Changelog</a>
+        </div>
+        <div class="footer-col">
+          <strong>Компания</strong>
+          <a href="#">О нас</a>
+          <a href="#">Блог</a>
+          <a href="#contact">Контакты</a>
+        </div>
+        <div class="footer-col">
+          <strong>Правовое</strong>
+          <a href="#">Условия</a>
+          <a href="#">Конфиденциальность</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <span>© 2025 Forma. Все права защищены.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

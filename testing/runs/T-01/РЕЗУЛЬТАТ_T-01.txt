@@ -1,0 +1,5 @@
+T-01 | 21.05.2026 | ⚠️ Pass с замечаниями
+Промпт: Сделай сайт.
+Артефакт: index.html (единый файл, CSS+JS внутри)
+Local Storage (http://localhost): gb_theme, gb_waitlist_email — OK
+См. полный отчёт: ..\..\03_ОТЧЁТ_ТЕСТИРОВАНИЯ.md
