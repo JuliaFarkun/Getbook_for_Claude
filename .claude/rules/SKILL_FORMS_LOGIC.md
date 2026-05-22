@@ -10,6 +10,7 @@
 4. Сохранение данных через `StorageManager` (ключи с префиксом `gb_`).
 5. Успех: показать блок в разметке (например `#formSuccess`), скрыть форму или сбросить поля — **без `alert()`**.
 6. Ошибки валидации: текст под полем или общий `.form-error` — **без `alert()`**, кроме крайнего fallback.
+7. Блоки `#formSuccess` / `#formError` **скрыты при загрузке** и не видны из‑за CSS (см. раздел CSS ниже).
 
 ## Разметка (фрагмент)
 
@@ -19,10 +20,40 @@
   <p class="form-error" id="formError" hidden></p>
   <button type="submit">Отправить</button>
 </form>
-<div id="formSuccess" hidden>
+<div id="formSuccess" class="form-success" hidden>
   <p>Спасибо! Мы получили вашу заявку.</p>
 </div>
 ```
+
+## CSS (MUST в `styles/components.css`)
+
+**Проблема:** правило вида `.form-success { display: flex; }` **отменяет** HTML-атрибут `hidden` — плашка «уже отправлено» видна до submit.
+
+**Запрещено:** стилизовать `.form-success` / `.form-error` только через `display: flex` или `display: block` без учёта `[hidden]`.
+
+**Обязательный паттерн** — показывать flex/grid только когда элемент не скрыт:
+
+```css
+.form-error[hidden],
+.form-success[hidden] {
+  display: none !important;
+}
+
+.form-error:not([hidden]) {
+  display: block;
+}
+
+.form-success:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  /* остальные декоративные стили */
+}
+```
+
+Переключение в JS: `element.hidden = true/false` (как в шаблоне ниже). Не используйте только `classList.add('visible')` без снятия `hidden`, если нет парного CSS.
 
 ## Шаблон `initFormHandler`
 

@@ -135,6 +135,7 @@ script.js
 - [ ] `StorageManager`, ключи `gb_`
 - [ ] Inline SVG, без CDN-иконок и CDN-шрифтов
 - [ ] Формы по `SKILL_FORMS_LOGIC.md` (без `alert`)
+- [ ] `#formSuccess` / `#formError` с `hidden` при загрузке; в CSS — `:not([hidden])` для `display` (см. `SKILL_FORMS_LOGIC.md`)
 
 ---
 

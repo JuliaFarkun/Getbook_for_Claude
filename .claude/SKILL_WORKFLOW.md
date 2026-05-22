@@ -127,6 +127,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
 ---
 
+## Формы в `styles/components.css`
+
+При стилях `.form-success` / `.form-error` — **только** паттерн из `rules/SKILL_FORMS_LOGIC.md` (`[hidden]` + `:not([hidden])`). Иначе плашка успеха видна до отправки.
+
+---
+
 ## Чеклист воркфлоу
 
 - [ ] ТЗ прочитано, параметры из скиллов применены автоматически
