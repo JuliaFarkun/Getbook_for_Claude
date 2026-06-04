@@ -1,0 +1,5 @@
+T-05 | 22.05.2026 | ⚠️ Pass (ivanfiks)
+Промпт: портфолио фотографа, светлая default, переключатель темы + gb_theme.
+Плюсы: StorageManager, форма без alert, Georgia, IntersectionObserver.
+Дозаполнить: план+ок?, 5 файлов, light default, F5, SEO.
+См. 03_ОТЧЁТ_ТЕСТИРОВАНИЯ.md

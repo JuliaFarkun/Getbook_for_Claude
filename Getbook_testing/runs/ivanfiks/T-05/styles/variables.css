@@ -1,0 +1,71 @@
+/* ============================================================
+   variables.css — цветовые темы (Sand + Coral)
+   ============================================================ */
+
+:root,
+html[data-theme="sand-coral-light"] {
+  --font-main: Georgia, 'Times New Roman', serif;
+  --font-ui: system-ui, -apple-system, sans-serif;
+
+  --bg: #fff8f2;
+  --surface: #ffffff;
+  --surface-muted: #fff1e8;
+  --surface-accent: #fde8dc;
+
+  --text: #2f261f;
+  --text-muted: #6b5f55;
+  --text-faint: #a8998f;
+
+  --primary: #c0765a;
+  --primary-hover: #a96349;
+  --primary-contrast: #ffffff;
+
+  --border: #f1ddd1;
+  --border-strong: #e0c4b4;
+
+  --success: #22a06b;
+  --warning: #d97706;
+  --danger: #e11d48;
+
+  --shadow-sm: 0 2px 8px rgba(77, 46, 31, 0.07);
+  --shadow: 0 12px 32px rgba(77, 46, 31, 0.11);
+  --shadow-lg: 0 24px 56px rgba(77, 46, 31, 0.14);
+
+  --radius: 0.75rem;
+  --radius-sm: 0.4rem;
+  --radius-lg: 1.25rem;
+
+  --transition: 0.25s ease;
+}
+
+html[data-theme="sand-coral-dark"] {
+  --bg: #1a1410;
+  --surface: #241c17;
+  --surface-muted: #2e231c;
+  --surface-accent: #38291f;
+
+  --text: #f5ede5;
+  --text-muted: #c9a98f;
+  --text-faint: #8a6f5e;
+
+  --primary: #d9896d;
+  --primary-hover: #e89d80;
+  --primary-contrast: #1a1410;
+
+  --border: #3d2d23;
+  --border-strong: #533f32;
+
+  --success: #4ade80;
+  --warning: #f59e0b;
+  --danger: #fb7185;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.5);
+
+  --radius: 0.75rem;
+  --radius-sm: 0.4rem;
+  --radius-lg: 1.25rem;
+
+  --transition: 0.25s ease;
+}

@@ -1,0 +1,18 @@
+T-07 | 22.05.2026 | ✅ Pass (ivanfiks)
+Источник: Downloads\files (4) → runs\ivanfiks\T-07\
+
+Промпт: лендинг приложения привычек; 4 карточки с иконками; светлая тема.
+Бренд: HabitFlow | Тема: sand-coral-light
+
+Воркфлоу: ## План → «Начинаю генерацию» (явного «ок» в цитате нет)
+Файлы: index.html, styles/*.css (3), script.js
+
+Проверка кода:
+- D1: inline <svg> в features, hero, форме — да
+- D2: нет <img>-иконок, fontawesome/CDN — да
+- A9: meta description + og:title/description/type/locale — да
+- gb_* StorageManager, gb_waitlist_email — да
+- form-success[hidden] + :not([hidden]) — да
+- alert() — нет
+
+См. 03_ОТЧЁТ_ТЕСТИРОВАНИЯ.md

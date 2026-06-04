@@ -1,0 +1,12 @@
+T-08 | 22.05.2026 | ✅ Pass (ivanfiks)
+Источник: Downloads\files (5) → runs\ivanfiks\T-08\
+
+Промпт: визитка юриста; только тёмная; без переключателя; минималистично.
+Тема: neutral-mint-dark (явный запрос ТЗ > default light в гайде).
+
+Проверка:
+- data-theme="neutral-mint-dark", applyTheme('neutral-mint-dark') — да
+- переключателя темы нет (только nav-toggle бургер) — да
+- 5 файлов, styles/, SEO/OG, inline SVG, форма gb_last_inquiry, [hidden] — да
+
+См. 03_ОТЧЁТ_ТЕСТИРОВАНИЯ.md
