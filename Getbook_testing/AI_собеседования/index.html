@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="neutral-mint-light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrepWise — AI-тренажёр для подготовки к собеседованиям</title>
+  <meta name="description" content="PrepWise помогает разработчикам готовиться к техническим собеседованиям: AI генерирует вопросы, оценивает ответы и показывает прогресс." />
+  <meta property="og:title" content="PrepWise — AI-тренажёр для собеседований" />
+  <meta property="og:description" content="Генерация вопросов, оценка ответов и аналитика прогресса на базе Claude AI." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <link rel="stylesheet" href="styles/variables.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     ONBOARDING (first launch)
+═══════════════════════════════════════════════ -->
+<div id="screen-onboarding" class="onboarding-wrap">
+  <div class="onboarding-card">
+    <div class="onboarding-logo">
+      Prep<span class="brand-dot">Wise</span>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+           style="width:1.4rem;height:1.4rem;color:var(--primary)">
+        <title>AI</title>
+        <path d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 0 6h-1v1a4 4 0 0 1-8 0v-1H7a3 3 0 0 1 0-6h1V6a4 4 0 0 1 4-4z"/>
+        <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+    <h1 style="font-size:1.45rem;font-weight:800;letter-spacing:-0.03em;margin-bottom:0.4rem;">Добро пожаловать!</h1>
+    <p class="text-muted mb-2" style="font-size:0.9rem;">Расскажите немного о себе, чтобы сессии были точнее.</p>
+
+    <div style="display:flex;flex-direction:column;gap:1rem;">
+      <div class="form-group">
+        <label class="form-label" for="ob-name">Ваше имя</label>
+        <input id="ob-name" class="form-control" type="text" placeholder="Алексей" autocomplete="given-name" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="ob-role">Направление</label>
+        <select id="ob-role" class="form-control">
+          <option value="">— выберите —</option>
+          <option value="frontend">Фронтенд</option>
+          <option value="backend">Бэкенд</option>
+          <option value="fullstack">Фулстек</option>
+          <option value="data">Дата-аналитик</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="ob-level">Уровень</label>
+        <select id="ob-level" class="form-control">
+          <option value="">— выберите —</option>
+          <option value="junior">Джуниор</option>
+          <option value="middle">Мидл</option>
+          <option value="senior">Сеньор</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="ob-apikey">API-ключ Claude (Anthropic)</label>
+        <input id="ob-apikey" class="form-control" type="password" placeholder="sk-ant-..." autocomplete="off" />
+        <span style="font-size:0.78rem;color:var(--text-muted);">Хранится только в вашем браузере.</span>
+      </div>
+      <button id="ob-submit" class="btn btn-primary btn--lg btn--full">Начать подготовку</button>
+      <p id="ob-error" class="text-danger" style="font-size:0.85rem;text-align:center;" hidden></p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     MAIN APP SHELL
+═══════════════════════════════════════════════ -->
+<div id="app" style="display:none;">
+
+  <!-- Header -->
+  <header class="site-header">
+    <nav class="nav container">
+      <button class="nav-brand" onclick="App.goHome()" style="background:none;border:none;cursor:pointer;font-size:1.1rem;">
+        Prep<span class="brand-dot">Wise</span>
+      </button>
+
+      <div class="top-nav-tabs" id="topNavTabs">
+        <button class="top-nav-tab is-active" data-screen="home" onclick="App.showScreen('home')">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1rem;height:1rem"><title>Главная</title><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Главная
+        </button>
+        <button class="top-nav-tab" data-screen="history" onclick="App.showScreen('history')">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1rem;height:1rem"><title>История</title><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          История
+        </button>
+        <button class="top-nav-tab" data-screen="profile" onclick="App.showScreen('profile')">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1rem;height:1rem"><title>Профиль</title><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Профиль
+        </button>
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" title="Сменить тему" aria-label="Сменить тему">
+          <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.1rem;height:1.1rem"><title>Светлая тема</title><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.1rem;height:1.1rem;display:none"><title>Тёмная тема</title><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="icon-btn" id="settingsBtn" title="Настройки" aria-label="Настройки" onclick="App.openSettings()">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.1rem;height:1.1rem"><title>Настройки</title><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ── HOME ──────────────────────────────────────────── -->
+  <main>
+    <section id="screen-home" class="screen is-active">
+      <div class="container--mid" style="padding-top:1.5rem;">
+
+        <div id="apiKeyBanner" class="api-key-banner" hidden>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.1rem;height:1.1rem;flex-shrink:0"><title>Предупреждение</title><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>API-ключ не задан. Без него сессии работать не будут.</span>
+          <button class="btn btn--sm btn-ghost" onclick="App.openSettings()">Добавить ключ</button>
+        </div>
+
+        <div class="home-header">
+          <h1>Готов к собеседованию?</h1>
+          <p>Настройте сессию и тренируйтесь с AI-собеседником.</p>
+        </div>
+
+        <div class="card" style="margin-bottom:1.25rem;">
+          <div class="config-grid">
+            <div class="form-group">
+              <label class="form-label" for="cfg-role">Направление</label>
+              <select id="cfg-role" class="form-control">
+                <option value="frontend">Фронтенд</option>
+                <option value="backend">Бэкенд</option>
+                <option value="fullstack">Фулстек</option>
+                <option value="data">Дата-аналитик</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cfg-level">Уровень</label>
+              <select id="cfg-level" class="form-control">
+                <option value="junior">Джуниор</option>
+                <option value="middle">Мидл</option>
+                <option value="senior">Сеньор</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:1.25rem;">
+            <label class="form-label">Количество вопросов</label>
+            <div class="chip-group" id="qCountChips">
+              <button class="chip" data-val="3">3</button>
+              <button class="chip is-selected" data-val="5">5</button>
+              <button class="chip" data-val="10">10</button>
+              <button class="chip" data-val="15">15</button>
+            </div>
+          </div>
+          <button id="startBtn" class="btn btn-primary btn--lg btn--full" onclick="App.startSession()">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.1rem;height:1.1rem"><title>Старт</title><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Начать сессию
+          </button>
+        </div>
+
+        <!-- Recent sessions -->
+        <div id="recentBlock">
+          <p class="sub-title">Последние сессии</p>
+          <div id="recentList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SESSION ────────────────────────────────────────── -->
+    <section id="screen-session" class="screen">
+      <div class="container--mid">
+        <div class="session-header">
+          <div class="session-progress-wrap">
+            <div class="row-between">
+              <span id="sessionLabel" style="font-size:0.85rem;color:var(--text-muted);font-weight:600;"></span>
+              <span id="sessionCounter" style="font-size:0.85rem;color:var(--text-muted);"></span>
+            </div>
+            <div class="progress-bar-outer mt-1">
+              <div class="progress-bar-inner" id="sessionProgress" style="width:0%"></div>
+            </div>
+          </div>
+          <button class="btn btn--sm btn-ghost" onclick="App.abortSession()">Завершить</button>
+        </div>
+
+        <!-- Question loading -->
+        <div id="questionLoading" class="card" style="margin-bottom:1.25rem;">
+          <div class="loading-row">
+            <div class="spinner"></div>
+            <span>Генерирую вопрос…</span>
+          </div>
+        </div>
+
+        <!-- Question card -->
+        <div id="questionCard" class="question-card" hidden>
+          <div class="question-meta" id="questionMeta"></div>
+          <p class="question-text" id="questionText"></p>
+        </div>
+
+        <!-- Answer form -->
+        <div id="answerSection" hidden>
+          <div class="answer-area">
+            <label class="form-label" for="answerInput">Ваш ответ</label>
+            <textarea id="answerInput" class="form-control" rows="5"
+              placeholder="Напишите развёрнутый ответ…"></textarea>
+          </div>
+          <button id="submitAnswerBtn" class="btn btn-primary btn--full" onclick="App.submitAnswer()">
+            Отправить ответ
+          </button>
+        </div>
+
+        <!-- Feedback -->
+        <div id="feedbackSection" class="feedback-card" hidden>
+          <div class="feedback-score-row">
+            <span class="sub-title" style="margin:0;">Оценка</span>
+            <div class="score-bar-wrap" style="flex:1;max-width:260px;">
+              <div class="score-bar-outer">
+                <div class="score-bar-inner" id="fbScoreBar" style="width:0%"></div>
+              </div>
+              <span class="score-value" id="fbScoreVal"></span>
+            </div>
+          </div>
+          <div id="feedbackLoading" class="loading-row" hidden>
+            <div class="spinner"></div><span>Анализирую ответ…</span>
+          </div>
+          <div class="feedback-text" id="feedbackText"></div>
+          <div style="margin-top:1.25rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+            <button id="nextQBtn" class="btn btn-primary" onclick="App.nextQuestion()">
+              Следующий вопрос
+            </button>
+            <button class="btn btn-ghost" onclick="App.abortSession()">Завершить сессию</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── RESULTS ────────────────────────────────────────── -->
+    <section id="screen-results" class="screen">
+      <div class="container--narrow">
+        <div class="results-hero">
+          <div class="results-score-circle" id="resultCircle">
+            <span class="score-num" id="resultScore">—</span>
+            <span class="score-label">из 10</span>
+          </div>
+          <h2 style="font-weight:800;letter-spacing:-0.03em;margin-bottom:0.25rem;" id="resultTitle">Сессия завершена</h2>
+          <p class="text-muted" id="resultSubtitle"></p>
+        </div>
+
+        <div class="results-stats" id="resultStats"></div>
+
+        <!-- Weak topics -->
+        <div id="weakBlock" style="margin-bottom:1.5rem;" hidden>
+          <p class="sub-title">Слабые темы</p>
+          <div class="weak-topics" id="weakTopics"></div>
+        </div>
+
+        <div class="row" style="margin-bottom:1.5rem;gap:0.75rem;">
+          <button class="btn btn-primary" onclick="App.repeatSession()">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1rem;height:1rem"><title>Повтор</title><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.49"/></svg>
+            Повторить сессию
+          </button>
+          <button class="btn btn-ghost" onclick="App.showScreen('home')">Новая сессия</button>
+        </div>
+
+        <div id="questionsReview" class="questions-review"></div>
+      </div>
+    </section>
+
+    <!-- ── HISTORY ────────────────────────────────────────── -->
+    <section id="screen-history" class="screen">
+      <div class="container--mid">
+        <h2 class="screen-title">История сессий</h2>
+        <div id="historyList" class="history-list"></div>
+      </div>
+    </section>
+
+    <!-- ── PROFILE ────────────────────────────────────────── -->
+    <section id="screen-profile" class="screen">
+      <div class="container--mid">
+        <h2 class="screen-title">Профиль</h2>
+        <div class="profile-grid">
+          <div class="profile-card">
+            <div class="profile-avatar" id="profileAvatar">А</div>
+            <p class="profile-name" id="profileName">—</p>
+            <p class="profile-role" id="profileRoleLevel">—</p>
+            <div class="divider"></div>
+            <div class="profile-stats-mini" id="profileStatsMini"></div>
+          </div>
+          <div>
+            <div class="chart-card">
+              <h3>Прогресс по сессиям</h3>
+              <svg id="progressChart" viewBox="0 0 520 200" aria-label="График прогресса"></svg>
+            </div>
+            <div class="card mt-2">
+              <p class="sub-title">Лучшее направление</p>
+              <div id="profileBestTopic" style="color:var(--text-muted);font-size:0.9rem;">Нет данных</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom nav (mobile) -->
+  <nav class="bottom-nav" aria-label="Навигация">
+    <div class="bottom-nav-inner">
+      <button class="bottom-nav-item is-active" data-screen="home" onclick="App.showScreen('home')">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.2rem;height:1.2rem"><title>Главная</title><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Главная
+      </button>
+      <button class="bottom-nav-item" data-screen="history" onclick="App.showScreen('history')">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.2rem;height:1.2rem"><title>История</title><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        История
+      </button>
+      <button class="bottom-nav-item" data-screen="profile" onclick="App.showScreen('profile')">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.2rem;height:1.2rem"><title>Профиль</title><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Профиль
+      </button>
+    </div>
+  </nav>
+</div>
+
+<!-- Settings dialog -->
+<dialog class="modal" id="settingsModal">
+  <div class="modal-inner">
+    <p class="modal-title">Настройки</p>
+    <p class="modal-desc">API-ключ хранится только в вашем браузере.</p>
+    <div class="form-group" style="margin-bottom:1rem;">
+      <label class="form-label" for="settingsApiKey">API-ключ Claude</label>
+      <input id="settingsApiKey" class="form-control" type="password" placeholder="sk-ant-..." autocomplete="off" />
+    </div>
+    <div class="form-group" style="margin-bottom:1.25rem;">
+      <label class="form-label" for="settingsName">Ваше имя</label>
+      <input id="settingsName" class="form-control" type="text" />
+    </div>
+    <div class="row" style="justify-content:flex-end;gap:0.5rem;">
+      <button class="btn btn-ghost" onclick="document.getElementById('settingsModal').close()">Отмена</button>
+      <button class="btn btn-primary" onclick="App.saveSettings()">Сохранить</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="script.js" defer></script>
+</body>
+</html>

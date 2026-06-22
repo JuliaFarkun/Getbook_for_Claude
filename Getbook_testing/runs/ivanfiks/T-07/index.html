@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="sand-coral-light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HabitFlow — трекер привычек для роста каждый день</title>
+  <meta name="description" content="HabitFlow — мобильное приложение для учёта и формирования привычек. Ставьте цели, отслеживайте прогресс и удерживайте серии. Доступно на iOS и Android." />
+  <meta property="og:title" content="HabitFlow — трекер привычек" />
+  <meta property="og:description" content="Формируйте привычки легко: отслеживайте прогресс, удерживайте серии и достигайте целей вместе с HabitFlow." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <link rel="stylesheet" href="styles/variables.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="#">
+        <span class="brand-dot"></span>
+        HabitFlow
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">
+        <span class="sr-only">Открыть меню</span>
+        <span></span><span></span><span></span>
+      </button>
+      <ul id="nav-menu" class="nav-menu">
+        <li><a href="#features">Преимущества</a></li>
+        <li><a href="#how">Как работает</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+        <li><a href="#cta" class="btn btn-primary">Скачать</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="hero-eyebrow">Новый подход к привычкам</p>
+        <h1 class="hero-title">
+          Маленькие шаги —<br>
+          <em>большие перемены</em>
+        </h1>
+        <p class="hero-desc">
+          HabitFlow помогает строить полезные привычки день за днём. Простой трекинг, умные напоминания и наглядная статистика — всё в одном приложении.
+        </p>
+        <div class="stat-row">
+          <div class="stat-item">
+            <strong>120к+</strong>
+            <span>активных пользователей</span>
+          </div>
+          <div class="stat-item">
+            <strong>4.9</strong>
+            <span>рейтинг в App Store</span>
+          </div>
+          <div class="stat-item">
+            <strong>87%</strong>
+            <span>сохраняют привычки 30+ дней</span>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn-store" href="#cta">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <title>Apple</title>
+              <path d="M12 2a3 3 0 0 1 2.5 1.3C16 2.5 18 4 18 6.5c0 3.5-2.5 7.5-6 7.5S6 10 6 6.5C6 4 8 2.5 9.5 3.3A3 3 0 0 1 12 2z"/>
+              <path d="M8 21c0-2.5 1.5-4 4-4s4 1.5 4 4"/>
+            </svg>
+            <div>
+              <span>Загрузить в</span>
+              <strong>App Store</strong>
+            </div>
+          </a>
+          <a class="btn-store" href="#cta">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <title>Android</title>
+              <path d="M4 17V9a8 8 0 0 1 16 0v8"/>
+              <path d="M4 14h16"/>
+              <path d="M8 21v-4"/><path d="M16 21v-4"/>
+            </svg>
+            <div>
+              <span>Скачать для</span>
+              <strong>Android</strong>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- PHONE MOCKUP -->
+      <div class="hero-visual">
+        <div class="phone-mockup">
+          <div class="phone-status">
+            <span>9:41</span>
+            <div class="phone-notch"></div>
+            <span>●●●</span>
+          </div>
+          <p class="phone-greeting">Доброе утро, Алексей 👋</p>
+          <p class="phone-date">Среда, 14 мая</p>
+
+          <div class="habit-row">
+            <div class="habit-check done">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span class="habit-name">Медитация</span>
+            <span class="habit-streak">🔥 12</span>
+          </div>
+
+          <div class="habit-row">
+            <div class="habit-check done">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span class="habit-name">Пробежка</span>
+            <span class="habit-streak">🔥 7</span>
+          </div>
+
+          <div class="habit-row">
+            <div class="habit-check"></div>
+            <span class="habit-name">Чтение</span>
+            <span class="habit-streak">🔥 21</span>
+          </div>
+
+          <div class="habit-row">
+            <div class="habit-check"></div>
+            <span class="habit-name">2 л воды</span>
+            <span class="habit-streak">🔥 5</span>
+          </div>
+
+          <div class="phone-progress">
+            <p class="progress-label">Прогресс на сегодня</p>
+            <div class="progress-bar">
+              <div class="progress-fill"></div>
+            </div>
+            <p class="progress-pct">75% — молодец!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Преимущества</span>
+        <h2 class="section-title">Всё для стабильного прогресса</h2>
+        <p class="section-sub">Инструменты, которые помогают не бросить на полпути</p>
+      </div>
+
+      <div class="features-grid">
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <title>Галочка — выполнение</title>
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="9 12 11 14 15 10"/>
+            </svg>
+          </div>
+          <h3>Простой трекинг</h3>
+          <p>Отмечайте выполненные привычки одним касанием. Никаких сложных настроек — фокус на действии.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <title>Календарь — история</title>
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+              <rect x="7" y="14" width="3" height="3" rx="0.5"/>
+              <rect x="14" y="14" width="3" height="3" rx="0.5"/>
+            </svg>
+          </div>
+          <h3>Календарь привычек</h3>
+          <p>Наглядная история выполнения по дням и неделям. Визуализируйте свой прогресс и не давайте цепочке прерваться.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <title>График — статистика</title>
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+          </div>
+          <h3>Умная статистика</h3>
+          <p>Графики роста, процент выполнения и тепловые карты покажут, в какие дни вы наиболее продуктивны.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <title>Щит — защита серий</title>
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <polyline points="9 12 11 14 15 10"/>
+            </svg>
+          </div>
+          <h3>Защита серий</h3>
+          <p>Система «щитов» позволяет пропустить один день без потери серии. Жизнь случается — HabitFlow об этом знает.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" style="background: var(--surface-muted);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Как работает</span>
+        <h2 class="section-title">Три шага к новой привычке</h2>
+        <p class="section-sub">Начать проще, чем кажется</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Создайте привычку</h3>
+          <p>Выберите цель из каталога или добавьте свою. Задайте расписание и напоминание за 30 секунд.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Выполняйте каждый день</h3>
+          <p>Приложение напомнит в нужное время. Отметьте привычку и наблюдайте, как растёт ваша серия.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Анализируйте рост</h3>
+          <p>Еженедельные отчёты и инсайты помогут понять паттерны и найти лучшее время для новых привычек.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Отзывы</span>
+        <h2 class="section-title">Что говорят пользователи</h2>
+      </div>
+
+      <div class="reviews-grid">
+
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">«Попробовал десятки трекеров — HabitFlow первый, который я использую уже четыре месяца. Интерфейс не перегружен, серии мотивируют не бросать.»</p>
+          <div class="review-author">
+            <div class="review-avatar">АК</div>
+            <div>
+              <p class="review-name">Алексей К.</p>
+              <p class="review-role">Разработчик, Москва</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">«Наконец-то начала вставать в 6 утра и делать зарядку. Три месяца подряд! Никогда бы не поверила, что приложение так изменит мой день.»</p>
+          <div class="review-author">
+            <div class="review-avatar">МС</div>
+            <div>
+              <p class="review-name">Мария С.</p>
+              <p class="review-role">Дизайнер, Санкт-Петербург</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">«Статистика — просто огонь. Вижу, в какие дни "ломаюсь", и теперь планирую сложные привычки именно на сильные дни недели.»</p>
+          <div class="review-author">
+            <div class="review-avatar">ДВ</div>
+            <div>
+              <p class="review-name">Дмитрий В.</p>
+              <p class="review-role">Предприниматель, Екатеринбург</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta" class="cta-section">
+    <div class="container">
+      <div class="cta-box">
+        <div class="badge-group">
+          <span class="badge green">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            Бесплатно
+          </span>
+          <span class="badge">iOS &amp; Android</span>
+        </div>
+
+        <span class="section-label">Начните сегодня</span>
+        <h2 class="section-title">Первый шаг — самый важный</h2>
+        <p class="section-sub" style="margin-inline: auto;">
+          Оставьте email и получите уведомление о запуске приложения — плюс бонусный набор из 20 готовых привычек.
+        </p>
+
+        <form id="emailForm" novalidate>
+          <div class="email-form">
+            <input type="email" placeholder="your@email.com" autocomplete="email" required />
+            <button type="submit" class="btn btn-primary">Хочу приложение</button>
+          </div>
+          <p class="form-error" id="formError" hidden></p>
+        </form>
+
+        <div id="formSuccess" hidden>
+          <div class="form-success-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <p>Отлично! Мы напишем вам в день запуска 🎉</p>
+        </div>
+
+        <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted);">
+          Без спама. Отписаться можно в любой момент.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">
+        <a class="brand" href="#" style="font-size:0.95rem;">
+          <span class="brand-dot"></span>HabitFlow
+        </a>
+        &nbsp;© 2025
+      </p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#">Конфиденциальность</a>
+        <a href="#">Условия</a>
+        <a href="#">Поддержка</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

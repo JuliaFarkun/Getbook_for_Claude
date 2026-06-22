@@ -1,50 +1,113 @@
 # Getbook: Web Claude
 
 ## Цель
-Создать систему инструкций, чтобы Claude генерировала сайты по краткому ТЗ с автоматической публикацией.
+Система инструкций для Claude, чтобы генерировать сайты по краткому ТЗ с автоматической публикацией на GitHub Pages.
 
-## Часть A: Техническая база
+## Быстрый старт
 
-### 1) Архитектура и деплой
-- Использовать GitHub Pages как основной канал публикации.
-- Обязателен workflow `.github/workflows/deploy.yml`.
-- Публикация должна работать для двух случаев:
-  - если есть `dist/` — деплой из `dist/`;
-  - если `dist/` нет — деплой из корня репозитория.
+Подробная инструкция по настройке — в [`WORKFLOW_SETUP.md`](WORKFLOW_SETUP.md).
 
-### 2) Правила генерации
-- Основные правила лежат в `CLAUDE.md`.
-- Код должен оставаться легким, автономным и редактируемым вручную.
-- Для стилей использовать CSS Variables и семантическую структуру.
-- Для иконок использовать только Inline SVG по гайду `guidelines/SVG_ICON_GUIDE.md`.
+Кратко:
+1. Создать проект в Claude → вставить содержимое `.claude/CLAUDE.md` в Project Instructions.
+2. Загрузить все файлы из `.claude/rules/` и `.claude/SKILL_WORKFLOW.md` в Project Knowledge.
+3. Написать ТЗ — Claude сама выведет план и сгенерирует файлы.
 
-### 3) Быстрые команды
-- Инициализация структуры:
-  - `powershell -File scripts/project-shortcut.ps1 -Action init`
-- Очистка временного контекста:
-  - `powershell -File scripts/project-shortcut.ps1 -Action reset`
+---
 
-## Часть B: Визуал и стили
+## Структура репозитория
 
-### База знаний
-- `guidelines/CORE_STYLE.md` — цветовые схемы, переменные и правила тем.
-- `guidelines/MICRO_PATTERNS.md` — микро-паттерны интерфейса на чистом HTML/CSS/JS.
-- `guidelines/SVG_ICON_GUIDE.md` — единый стандарт иконок.
+```
+.claude/
+  CLAUDE.md               ← главные инструкции (вставить в Project Instructions)
+  SKILL_WORKFLOW.md       ← скилл быстрого построения воркфлоу
+  settings.json           ← разрешённые и запрещённые команды
+  rules/
+    CORE_STYLE.md         ← цветовые схемы и CSS-переменные
+    MICRO_PATTERNS.md     ← готовые блоки интерфейса
+    SVG_ICON_GUIDE.md     ← правила иконок
+    SKILL_FORMS_LOGIC.md  ← обработка форм
+    SKILL_STORAGE_LOGIC.md← localStorage и состояние
+    SKILL_SEO.md          ← SEO и Open Graph
+  scripts/
+    project-shortcut.ps1  ← инициализация и сброс проекта
+.github/
+  workflows/
+    deploy.yml            ← деплой на GitHub Pages
+.gitignore
+WORKFLOW_SETUP.md         ← инструкция по настройке воркфлоу
+README.md
+```
 
-### Требования к качеству
-- Тема должна корректно переключаться и сохраняться между сессиями.
-- Цвета и состояния должны использовать единый набор переменных из `CORE_STYLE.md`.
-- Микро-паттерны должны быть адаптивными и самодостаточными.
+---
 
-## Часть C: Логика
+## Воркфлоу Claude (3 шага)
 
-- Автономное хранение данных через LocalStorage с префиксом `gb_`.
-- Обработка форм с имитацией серверного ответа и состоянием загрузки.
-- Автоматическое сохранение и восстановление темы оформления.
-- Реализации и шаблоны логики находятся в `guidelines/SKILL_STORAGE_LOGIC.md` и `guidelines/SKILL_FORMS_LOGIC.md`.
+1. **Уточнение** — Claude читает ТЗ, берёт всё что можно из скиллов, спрашивает только недостающее одним блоком.
+2. **План** — выводит структурированный план и ждёт подтверждения.
+3. **Код** — генерирует файлы в правильной структуре.
 
-## Валидация
-- Прогон Zero-Input: генерация базового проекта по умолчанию.
-- Проверка публичности: после коммита запускается GitHub Action и сайт становится доступен.
-- Проверка качества: без лишних зависимостей, с чистым Vanilla-кодом.
-- Проверка SEO/OG: обязательны `title`, `meta description` и Open Graph-теги.
+### Структура генерируемого проекта
+
+```
+index.html
+styles/
+  variables.css     ← CSS-переменные и темы
+  layout.css        ← сетка, секции, контейнеры
+  components.css    ← кнопки, карточки, формы, навигация
+script.js
+```
+
+---
+
+## Технологический стек
+
+- **HTML5** — семантическая разметка
+- **CSS** — нативные переменные, без фреймворков
+- **JavaScript** — Vanilla, без npm и сборщиков
+- **Деплой** — GitHub Pages через GitHub Actions
+
+---
+
+## Правила генерации
+
+- Три CSS-файла в папке `styles/` (не один монолитный)
+- SEO/OG — обязательно в каждом `index.html`
+- Иконки — только Inline SVG
+- Шрифты — только системные стеки, без CDN
+- Состояние — через `StorageManager` с префиксом `gb_`
+- Светлая тема по умолчанию (Sand + Coral)
+
+---
+
+## Локальный просмотр
+
+```bash
+python -m http.server 8080
+# http://localhost:8080
+```
+
+> Открывать через `http://localhost`, не через `file://` — иначе `localStorage` не работает.
+
+---
+
+## Деплой
+
+```bash
+git add .
+git commit -m "feat: new landing"
+git push origin main
+```
+
+GitHub Actions автоматически публикует сайт на Pages.
+
+---
+
+## Скрипты
+
+```powershell
+# Инициализация структуры папок
+powershell -File .claude/scripts/project-shortcut.ps1 -Action init
+
+# Очистка временного контекста (dist/, build/)
+powershell -File .claude/scripts/project-shortcut.ps1 -Action reset
+```

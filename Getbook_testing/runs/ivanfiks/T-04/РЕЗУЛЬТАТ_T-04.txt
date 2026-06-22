@@ -1,0 +1,7 @@
+T-04 | 22.05.2026 | ✅ Pass (ivanfiks)
+Промпт: SaaS аналитики, тёмная тема, hero, features, тарифы, FAQ, форма email.
+Бренд: DataPulse | Тема: sand-coral-dark
+Воркфлоу: вопросы → ## План → ок → 5 файлов
+Файлы: index.html, styles/*.css (3), script.js
+Дозаполнить: скопировать артефакты из Claude в эту папку; проверить SEO в head.
+См. 03_ОТЧЁТ_ТЕСТИРОВАНИЯ.md

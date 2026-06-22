@@ -1,0 +1,16 @@
+:root,
+html[data-theme="neutral-mint-dark"] {
+  --font-main: system-ui, -apple-system, sans-serif;
+  --bg: #0f1419;
+  --surface: #151d25;
+  --surface-muted: #1b2731;
+  --text: #e5e7eb;
+  --text-muted: #9ca3af;
+  --primary: #2dd4bf;
+  --primary-contrast: #062f31;
+  --border: #2b3644;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #fb7185;
+  --shadow: 0 12px 24px rgba(3, 7, 18, 0.45);
+}

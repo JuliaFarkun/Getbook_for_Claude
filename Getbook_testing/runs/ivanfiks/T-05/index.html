@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="sand-coral-light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Елизавета — Пейзажная фотография</title>
+  <meta name="description" content="Портфолио пейзажного фотографа Елизаветы. Природа, свет и пространство через объектив." />
+  <meta property="og:title" content="Елизавета — Пейзажная фотография" />
+  <meta property="og:description" content="Природа, свет и пространство через объектив." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <link rel="stylesheet" href="styles/variables.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+</head>
+<body>
+
+  <!-- НАВИГАЦИЯ -->
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="#">
+        <span class="brand-name">Елизавета</span>
+        <span class="brand-sub">фотограф</span>
+      </a>
+
+      <div class="nav-right">
+        <ul id="nav-menu" class="nav-menu">
+          <li><a href="#gallery">Галерея</a></li>
+          <li><a href="#about">О себе</a></li>
+          <li><a href="#contact">Контакт</a></li>
+        </ul>
+
+        <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+          <!-- sun icon -->
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <title>Светлая тема</title>
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <!-- moon icon -->
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <title>Тёмная тема</title>
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">
+          <span class="sr-only">Открыть меню</span>
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner container">
+      <div class="hero-text">
+        <p class="eyebrow">Пейзажная фотография</p>
+        <h1>Там, где свет<br>встречает землю</h1>
+        <p class="hero-desc">
+          Я снимаю природу в моменты, когда она молчит громче всего — на рассвете, в туман, у края горизонта.
+        </p>
+        <a class="btn" href="#gallery">Смотреть работы</a>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-placeholder">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"
+            class="placeholder-icon" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <path d="M21 15l-5-5L5 21"/>
+          </svg>
+          <span>Главное фото</span>
+        </div>
+        <div class="hero-badge">
+          <span class="badge-num">120+</span>
+          <span class="badge-label">работ в архиве</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ГАЛЕРЕЯ -->
+  <section id="gallery" class="gallery-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Избранное</p>
+        <h2>Галерея</h2>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="gallery-item gallery-item--tall">
+          <div class="photo-placeholder">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"
+              class="placeholder-icon" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+          </div>
+          <figcaption>Утренний туман. Карелия</figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <div class="photo-placeholder">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"
+              class="placeholder-icon" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+          </div>
+          <figcaption>Закат над полем. Псковская область</figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <div class="photo-placeholder">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"
+              class="placeholder-icon" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+          </div>
+          <figcaption>Горное озеро. Алтай</figcaption>
+        </figure>
+
+        <figure class="gallery-item gallery-item--wide">
+          <div class="photo-placeholder">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"
+              class="placeholder-icon" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+          </div>
+          <figcaption>Первый снег. Байкал</figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <div class="photo-placeholder">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"
+              class="placeholder-icon" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+          </div>
+          <figcaption>Сосновый бор. Ленинградская область</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- О СЕБЕ -->
+  <section id="about" class="about-section">
+    <div class="container about-grid">
+      <div class="about-visual">
+        <div class="about-placeholder">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"
+            class="placeholder-icon" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+          </svg>
+          <span>Портрет фотографа</span>
+        </div>
+        <div class="about-stats">
+          <div class="stat">
+            <span class="stat-num">8</span>
+            <span class="stat-label">лет в пейзажной съёмке</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">23</span>
+            <span class="stat-label">экспедиции по России</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-text">
+        <p class="eyebrow">О себе</p>
+        <h2>Елизавета</h2>
+        <p>Я фотограф из Санкт-Петербурга. Снимаю пейзажи уже восемь лет — от тундры Кольского полуострова до степей Алтая.</p>
+        <p>Для меня фотография — это способ остановить время в точке, где природа особенно честна. Нет постановки, нет масок — только свет, воздух и земля.</p>
+        <p>Работы публиковались в журналах «Вокруг света» и National Geographic Россия. Провожу авторские пейзажные туры.</p>
+        <div class="about-links">
+          <a class="btn" href="#contact">Написать мне</a>
+          <a class="btn btn-ghost" href="#">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КОНТАКТ -->
+  <section id="contact" class="contact-section">
+    <div class="container contact-inner">
+      <div class="section-header">
+        <p class="eyebrow">Связаться</p>
+        <h2>Напишите мне</h2>
+        <p class="section-desc">Готова обсудить сотрудничество, фототуры или просто поговорить о природе.</p>
+      </div>
+
+      <form id="contactForm" class="contact-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Имя</label>
+            <input type="text" id="name" name="name" placeholder="Ваше имя" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="message">Сообщение</label>
+          <textarea id="message" name="message" rows="5" placeholder="Расскажите, что вас интересует..." required></textarea>
+        </div>
+        <p class="form-error" id="formError" hidden></p>
+        <button type="submit" class="btn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            class="btn-icon" aria-hidden="true">
+            <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/>
+          </svg>
+          Отправить
+        </button>
+      </form>
+
+      <div id="formSuccess" class="form-success" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+          class="success-icon" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M8 12l3 3 5-5"/>
+        </svg>
+        <h3>Сообщение отправлено!</h3>
+        <p>Я отвечу вам в течение нескольких дней.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="brand-name">Елизавета</span>
+      <p class="footer-copy">© 2025 — Все фотографии защищены авторским правом</p>
+      <div class="footer-links">
+        <a href="#gallery">Галерея</a>
+        <a href="#contact">Контакт</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

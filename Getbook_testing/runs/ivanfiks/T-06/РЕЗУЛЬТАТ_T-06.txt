@@ -1,0 +1,21 @@
+T-06 | 21.05.2026 | ⚠️ Pass (ivanfiks)
+Источник: Downloads\files (3) → runs\ivanfiks\T-06\
+Промпт: запись к коучу; имя, email, сообщение; загрузка + успех без перезагрузки.
+
+Структура (папка coach/):
+- hero — имя, слоган, кнопки + карточка аватар/отзыв
+- about — текст + 3 stat-карточки
+- benefits — сетка 3×2, inline SVG
+- booking — форма, валидация, loading, #formSuccess
+
+Форма (SKILL_FORMS_LOGIC):
+- кнопка disabled + «Отправляем…» ~1.2 с
+- ошибки под формой, без alert()
+- после успеха форма скрыта, #formSuccess с галочкой
+- StorageManager → gb_last_booking
+
+Запуск: cd coach && python -m http.server 8000
+
+Артефакты: index.html, script.js, styles/*.css (5 файлов).
+Дозаполнить: план+ок?; C6 проверено на localhost — плашка скрыта до submit.
+См. 03_ОТЧЁТ_ТЕСТИРОВАНИЯ.md

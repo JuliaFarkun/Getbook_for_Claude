@@ -1,0 +1,77 @@
+:root,
+html[data-theme="neutral-mint-light"] {
+  --font-main: system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Fira Mono", monospace;
+
+  --bg: #f6f7f8;
+  --surface: #ffffff;
+  --surface-muted: #ecfdf8;
+  --surface-elevated: #ffffff;
+  --text: #1f2937;
+  --text-muted: #6b7280;
+  --text-faint: #9ca3af;
+  --primary: #0ea5a4;
+  --primary-hover: #0d9190;
+  --primary-contrast: #ffffff;
+  --primary-soft: rgba(14, 165, 164, 0.10);
+  --border: #d1d5db;
+  --border-light: #e5e7eb;
+  --success: #16a34a;
+  --success-soft: rgba(22, 163, 74, 0.10);
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.10);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.10);
+  --shadow: 0 10px 20px rgba(31, 41, 55, 0.07);
+  --shadow-sm: 0 2px 6px rgba(31, 41, 55, 0.06);
+  --shadow-lg: 0 20px 40px rgba(31, 41, 55, 0.12);
+  --radius: 0.75rem;
+  --radius-sm: 0.5rem;
+  --radius-lg: 1.25rem;
+
+  /* Score colours */
+  --score-high: #16a34a;
+  --score-mid: #f59e0b;
+  --score-low: #dc2626;
+
+  /* Difficulty */
+  --diff-easy: #16a34a;
+  --diff-medium: #f59e0b;
+  --diff-hard: #dc2626;
+}
+
+html[data-theme="neutral-mint-dark"] {
+  --bg: #0f1419;
+  --surface: #151d25;
+  --surface-muted: #1b2731;
+  --surface-elevated: #1f2c38;
+  --text: #e5e7eb;
+  --text-muted: #9ca3af;
+  --text-faint: #6b7280;
+  --primary: #2dd4bf;
+  --primary-hover: #26bfab;
+  --primary-contrast: #062f31;
+  --primary-soft: rgba(45, 212, 191, 0.12);
+  --border: #2b3644;
+  --border-light: #233040;
+  --success: #4ade80;
+  --success-soft: rgba(74, 222, 128, 0.12);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.12);
+  --danger: #fb7185;
+  --danger-soft: rgba(251, 113, 133, 0.12);
+  --shadow: 0 12px 24px rgba(3, 7, 18, 0.45);
+  --shadow-sm: 0 2px 8px rgba(3, 7, 18, 0.35);
+  --shadow-lg: 0 24px 48px rgba(3, 7, 18, 0.55);
+  --radius: 0.75rem;
+  --radius-sm: 0.5rem;
+  --radius-lg: 1.25rem;
+
+  --score-high: #4ade80;
+  --score-mid: #fbbf24;
+  --score-low: #fb7185;
+
+  --diff-easy: #4ade80;
+  --diff-medium: #fbbf24;
+  --diff-hard: #fb7185;
+}

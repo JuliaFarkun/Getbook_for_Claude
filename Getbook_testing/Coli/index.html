@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="neutral-mint-light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coli — дашборд для совместного быта</title>
+  <meta name="description" content="Coli помогает координировать задачи и быт в общем жилом пространстве: задачи, лента событий и приглашение соседей." />
+  <meta property="og:title" content="Coli — совместный быт" />
+  <meta property="og:description" content="Дашборд для координации задач и событий в общем жилом пространстве." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <link rel="stylesheet" href="styles/variables.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+</head>
+<body>
+
+  <!-- ════════════════ ONBOARDING ════════════════ -->
+  <div id="screen-onboarding" class="screen screen-onboarding">
+    <div class="onboarding-card">
+      <div class="onboarding-logo">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2" y="10" width="28" height="20" rx="3" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M10 10V7a6 6 0 0 1 12 0v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="16" cy="20" r="2.5" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M16 22.5v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span>Coli</span>
+      </div>
+      <p class="onboarding-sub">Дашборд для совместного быта</p>
+
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn active" role="tab" data-tab="create" aria-selected="true">Создать пространство</button>
+        <button class="tab-btn" role="tab" data-tab="join" aria-selected="false">Войти по коду</button>
+      </div>
+
+      <!-- Create -->
+      <div id="tab-create" class="tab-panel">
+        <form id="formCreate" novalidate>
+          <div class="field">
+            <label for="createName">Ваше имя</label>
+            <input id="createName" type="text" placeholder="Как вас зовут?" autocomplete="off" required />
+          </div>
+          <div class="field">
+            <label for="createSpace">Название пространства</label>
+            <input id="createSpace" type="text" placeholder="Например: Квартира на Ленина" required />
+          </div>
+          <p class="form-error" id="createError" hidden></p>
+          <button type="submit" class="btn btn-primary btn-full">Создать</button>
+        </form>
+      </div>
+
+      <!-- Join -->
+      <div id="tab-join" class="tab-panel" hidden>
+        <form id="formJoin" novalidate>
+          <div class="field">
+            <label for="joinName">Ваше имя</label>
+            <input id="joinName" type="text" placeholder="Как вас зовут?" autocomplete="off" required />
+          </div>
+          <div class="field">
+            <label for="joinCode">Инвайт-код</label>
+            <input id="joinCode" type="text" placeholder="Введите код пространства" autocomplete="off" required />
+          </div>
+          <p class="form-error" id="joinError" hidden></p>
+          <button type="submit" class="btn btn-primary btn-full">Войти</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════ APP ════════════════ -->
+  <div id="screen-app" class="screen" hidden>
+
+    <!-- HEADER -->
+    <header class="site-header">
+      <div class="container nav">
+        <div class="brand-wrap">
+          <svg class="brand-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="10" width="28" height="20" rx="3" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M10 10V7a6 6 0 0 1 12 0v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="16" cy="20" r="2.5" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M16 22.5v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span class="brand">Coli</span>
+          <span class="space-name-badge" id="headerSpaceName"></span>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-btn" id="btnTheme" aria-label="Сменить тему">
+            <svg id="iconLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <title>Светлая тема</title>
+              <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <svg id="iconDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+              <title>Тёмная тема</title>
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="btnSpace" aria-label="Панель пространства">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <title>Пространство</title>
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="btnLogout" aria-label="Выйти">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <title>Выйти</title>
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+              <polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN NAV TABS -->
+    <div class="main-tabs-bar">
+      <div class="container">
+        <nav class="main-tabs" role="tablist">
+          <button class="main-tab active" role="tab" data-view="dashboard" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+              <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+            </svg>
+            Задачи
+          </button>
+          <button class="main-tab" role="tab" data-view="feed" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/>
+              <line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/>
+              <line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+            </svg>
+            Лента
+          </button>
+          <button class="main-tab" role="tab" data-view="calendar" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <title>Календарь</title>
+              <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            Календарь
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <main class="main-content container">
+
+      <!-- ── DASHBOARD VIEW ── -->
+      <div id="view-dashboard" class="view">
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">Задачи</h1>
+            <p class="view-sub" id="dashGreeting"></p>
+          </div>
+          <button class="btn btn-primary" id="btnAddTask">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Задача
+          </button>
+        </div>
+
+        <div class="tasks-columns">
+          <div class="tasks-col">
+            <h2 class="col-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Активные
+              <span class="badge" id="badgeActive">0</span>
+            </h2>
+            <div id="listActive" class="task-list"></div>
+            <p class="empty-hint" id="emptyActive">Нет активных задач 🎉</p>
+          </div>
+          <div class="tasks-col">
+            <h2 class="col-title col-title--danger">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Просроченные
+              <span class="badge badge--danger" id="badgeOverdue">0</span>
+            </h2>
+            <div id="listOverdue" class="task-list"></div>
+            <p class="empty-hint" id="emptyOverdue">Просроченных нет ✓</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── FEED VIEW ── -->
+      <div id="view-feed" class="view" hidden>
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">Лента событий</h1>
+            <p class="view-sub">История действий всех участников</p>
+          </div>
+        </div>
+        <div id="feedList" class="feed-list"></div>
+        <p class="empty-hint" id="emptyFeed">Событий пока нет</p>
+      </div>
+
+      <!-- ── CALENDAR VIEW ── -->
+      <div id="view-calendar" class="view" hidden>
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">Календарь</h1>
+          </div>
+          <div class="cal-nav">
+            <button class="icon-btn" id="calPrev" aria-label="Предыдущий месяц">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <span id="calMonthLabel" class="cal-month-label"></span>
+            <button class="icon-btn" id="calNext" aria-label="Следующий месяц">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="calendar-wrap">
+          <div class="cal-weekdays">
+            <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+          </div>
+          <div id="calGrid" class="cal-grid"></div>
+        </div>
+        <div id="calDayPanel" class="cal-day-panel" hidden>
+          <div class="cal-day-header">
+            <h3 id="calDayTitle"></h3>
+            <button class="icon-btn" id="calDayClose" aria-label="Закрыть">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <div id="calDayTasks" class="task-list"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ════════════════ MODAL: ADD TASK ════════════════ -->
+  <dialog id="modalTask" class="modal" aria-labelledby="modalTaskTitle">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <h2 id="modalTaskTitle">Новая задача</h2>
+        <button class="icon-btn modal-close" aria-label="Закрыть" data-close="modalTask">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="formTask" novalidate>
+        <div class="field">
+          <label for="taskTitle">Название *</label>
+          <input id="taskTitle" type="text" placeholder="Помыть посуду" required />
+        </div>
+        <div class="field">
+          <label for="taskDesc">Описание</label>
+          <textarea id="taskDesc" rows="2" placeholder="Подробности..."></textarea>
+        </div>
+        <div class="fields-row">
+          <div class="field">
+            <label for="taskAssignee">Ответственный</label>
+            <select id="taskAssignee"></select>
+          </div>
+          <div class="field">
+            <label for="taskDate">Дата выполнения *</label>
+            <input id="taskDate" type="date" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="taskRecurrence">Периодичность</label>
+          <select id="taskRecurrence">
+            <option value="once">Разовая</option>
+            <option value="daily">Ежедневно</option>
+            <option value="weekly">Еженедельно</option>
+            <option value="monthly">Ежемесячно</option>
+          </select>
+        </div>
+        <p class="form-error" id="taskError" hidden></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close="modalTask">Отмена</button>
+          <button type="submit" class="btn btn-primary">Создать задачу</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- ════════════════ MODAL: SPACE PANEL ════════════════ -->
+  <dialog id="modalSpace" class="modal" aria-labelledby="modalSpaceTitle">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <h2 id="modalSpaceTitle">Пространство</h2>
+        <button class="icon-btn modal-close" aria-label="Закрыть" data-close="modalSpace">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="space-panel">
+        <div class="field">
+          <label>Название пространства</label>
+          <p class="space-val" id="spaceNameVal"></p>
+        </div>
+        <div class="field">
+          <label>Инвайт-код</label>
+          <div class="invite-row">
+            <code class="invite-code" id="spaceInviteCode"></code>
+            <button class="btn btn-ghost btn-sm" id="btnCopyCode">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              Скопировать
+            </button>
+          </div>
+          <p class="copy-hint" id="copyHint" hidden>Скопировано ✓</p>
+        </div>
+        <div class="field">
+          <label>Участники</label>
+          <ul id="membersList" class="members-list"></ul>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

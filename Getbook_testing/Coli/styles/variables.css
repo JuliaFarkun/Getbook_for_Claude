@@ -1,0 +1,74 @@
+/* ═══════════════════════════════════════
+   Coli — variables.css
+   Neutral + Mint | light / dark
+═══════════════════════════════════════ */
+
+:root,
+html[data-theme="neutral-mint-light"] {
+  --font-main: system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Fira Mono", monospace;
+
+  --bg: #f0f4f5;
+  --surface: #ffffff;
+  --surface-muted: #ecfdf8;
+  --surface-elevated: #ffffff;
+
+  --text: #1f2937;
+  --text-muted: #6b7280;
+  --text-faint: #9ca3af;
+
+  --primary: #0ea5a4;
+  --primary-soft: #d0f5f3;
+  --primary-contrast: #ffffff;
+
+  --border: #d1d5db;
+  --border-muted: #e5e7eb;
+
+  --success: #16a34a;
+  --success-soft: #dcfce7;
+  --warning: #f59e0b;
+  --warning-soft: #fef3c7;
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+
+  --shadow-sm: 0 1px 3px rgba(31, 41, 55, 0.08);
+  --shadow: 0 4px 16px rgba(31, 41, 55, 0.10);
+  --shadow-lg: 0 12px 32px rgba(31, 41, 55, 0.13);
+
+  --radius: 0.75rem;
+  --radius-sm: 0.5rem;
+  --radius-lg: 1rem;
+}
+
+html[data-theme="neutral-mint-dark"] {
+  --bg: #0d1117;
+  --surface: #161c24;
+  --surface-muted: #0f2520;
+  --surface-elevated: #1e2733;
+
+  --text: #e5e7eb;
+  --text-muted: #9ca3af;
+  --text-faint: #6b7280;
+
+  --primary: #2dd4bf;
+  --primary-soft: #0c2e2c;
+  --primary-contrast: #051f1e;
+
+  --border: #2b3644;
+  --border-muted: #1e2733;
+
+  --success: #4ade80;
+  --success-soft: #052e16;
+  --warning: #fbbf24;
+  --warning-soft: #1c1500;
+  --danger: #fb7185;
+  --danger-soft: #2d0a12;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+
+  --radius: 0.75rem;
+  --radius-sm: 0.5rem;
+  --radius-lg: 1rem;
+}

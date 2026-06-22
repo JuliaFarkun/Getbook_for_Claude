@@ -48,8 +48,11 @@ const StorageManager = {
     },
 
     // 2. СЦЕНАРИЙ: ТЕМА ОФОРМЛЕНИЯ
-    applyTheme: function() {
-        const savedTheme = this.get('theme', 'light');
+    // DEFAULT_THEME — светлый ключ активной схемы из CORE_STYLE.md
+    // (light | sand-coral-light | neutral-mint-light). Не 'dark', если ТЗ не просит тёмную по умолчанию.
+    applyTheme: function(defaultTheme) {
+        const fallback = defaultTheme || 'sand-coral-light';
+        const savedTheme = this.get('theme', fallback);
         document.documentElement.setAttribute('data-theme', savedTheme);
     },
 
